@@ -1,0 +1,26 @@
+import '@fontsource-variable/anek-latin/index.css';
+import { useCallback, useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Consent, SignIn } from './Account.tsx';
+import { api, ApiError, type Me } from './api.ts';
+import { Chat } from './Chat.tsx';
+import { Group } from './Group.tsx';
+import './styles.css';
+import { Problem } from './ui.tsx';
+
+function App() {
+  const [me, setMe] = useState<Me | null | undefined>(undefined);
+  const [problem, setProblem] = useState('');
+  const load = useCallback(() => {
+    api<Me>('GET', '/api/me').then(setMe).catch((e: ApiError) => { if (e.status === 401) setMe(null); else setProblem(e.message); });
+  }, []);
+  useEffect(load, [load]);
+  if (problem) return <main className="alone"><div className="sheet"><Problem>{problem}</Problem><button className="primary" onClick={() => location.reload()}>Try again</button></div></main>;
+  if (me === undefined) return null;
+  if (location.pathname === '/consent') return <Consent signedIn={me !== null} onSignedIn={load} />;
+  if (me === null) return <SignIn onDone={load} />;
+  return <Chat me={me} onProfile={(profile) => setMe({ ...me, profile })} onSignOut={() => setMe(null)} />;
+}
+
+const group = /^\/g\/([\w-]+)$/.exec(location.pathname)?.[1];
+createRoot(document.getElementById('root')!).render(group ? <Group code={group} /> : <App />);
