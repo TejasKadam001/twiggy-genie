@@ -152,4 +152,6 @@ Three things assume one instance:
 | Rate limits in memory | A shared store |
 | One chat turn per user at a time, held in memory | A Postgres advisory lock |
 
+On Netlify there are many short-lived instances. There the page polls for updates while it is in use, no timer runs because every read moves due orders forward, and rate limits count per instance, which makes them looser. The schema is applied once per version under an advisory lock, so instances that start together do not collide.
+
 Carts, confirmations, orders and the simulator already use database locks.

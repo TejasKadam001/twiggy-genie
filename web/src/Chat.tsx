@@ -76,6 +76,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
     }).catch(() => {});
     api<{ reason: string; cuisines: string[] }>('GET', '/api/suggestions').then(setIdea).catch(() => {});
 
+    if (!me.live) return () => { hush(); stopListening.current(); };
     const events = new EventSource('/api/events');
     // Reconnecting means updates may have been missed, so read the current state again.
     events.addEventListener('ready', () => void loadCart());
@@ -87,7 +88,32 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
       if (text) setMessages((all) => [...all, message('update', text)]);
     };
     return () => { events.close(); hush(); stopListening.current(); };
-  }, [loadCart, loadOrder]);
+  }, [loadCart, loadOrder, me.live]);
+
+  // Without a push channel the page asks instead, but only while somebody is using it. An idle tab must let the database sleep.
+  useEffect(() => {
+    if (me.live) return;
+    let usedAt = Date.now();
+    const used = () => { usedAt = Date.now(); };
+    const ask = () => { if (!document.hidden && Date.now() - usedAt < 120_000) void loadCart(); };
+    const back = () => { if (!document.hidden) { used(); ask(); } };
+    const timer = setInterval(ask, 6000);
+    document.addEventListener('visibilitychange', back);
+    addEventListener('pointermove', used);
+    addEventListener('keydown', used);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', back); removeEventListener('pointermove', used); removeEventListener('keydown', used); };
+  }, [loadCart, me.live]);
+
+  // The same goes for order news: read it from the timeline, so no step is skipped between two reads.
+  const told = useRef({ id: '', steps: 0 });
+  useEffect(() => {
+    if (me.live || !order) return;
+    const steps = order.timeline.length;
+    const news = told.current.id === order.order_id ? order.timeline.slice(told.current.steps) : [];
+    told.current = { id: order.order_id, steps: Math.max(steps, told.current.id === order.order_id ? told.current.steps : 0) };
+    const texts = news.map((e) => STATUS_TEXT[e.status]).filter((t) => t !== undefined);
+    if (texts.length > 0) setMessages((all) => [...all, ...texts.map((t) => message('update', t))]);
+  }, [order, me.live]);
 
   // Keep the countdown honest between status changes.
   const active = order && order.status !== 'DELIVERED' && order.status !== 'CANCELLED' ? order.order_id : null;

@@ -35,6 +35,8 @@ export function requireUser(auth: Auth, allowed: TokenKind[]): MiddlewareHandler
 }
 
 export const clientIp = (c: Context): string => {
+  const known = (c.env as { clientIp?: string } | undefined)?.clientIp;
+  if (known) return known;
   const forwarded = config.production ? c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() : undefined;
   const socket = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming?.socket?.remoteAddress;
   return forwarded || socket || 'local';

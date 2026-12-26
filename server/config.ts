@@ -13,6 +13,8 @@ const port = number('PORT', 8787);
 export const config = {
   port,
   production: env.NODE_ENV === 'production',
+  /** Each request may reach a different, short-lived instance, so nothing can be pushed from memory. */
+  serverless: env.SERVERLESS === 'true',
   /** Empty means embedded Postgres (PGlite), stored in DATA_DIR. */
   databaseUrl: env.DATABASE_URL ?? '',
   dataDir: env.DATA_DIR ?? '.data/pg',

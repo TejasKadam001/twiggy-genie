@@ -1,7 +1,11 @@
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { PGlite } from '@electric-sql/pglite';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { PGlite } from '@electric-sql/pglite';
 import pg from 'pg';
+import { config } from '../config.ts';
 import type { Dish, Restaurant } from '../domain/types.ts';
 
 export interface Queryable {
@@ -12,13 +16,17 @@ export interface Db extends Queryable {
   close(): Promise<void>;
 }
 
-const here = (path: string) => new URL(path, import.meta.url);
+/** A bundled function has its files next to the working directory instead of next to this module. */
+const source = fileURLToPath(new URL('../..', import.meta.url));
+const root = existsSync(join(source, 'server/db/schema.sql')) ? source : process.cwd();
+const here = (path: string) => join(root, path);
+const embedded = async () => (await import('@electric-sql/pglite')).PGlite;
 
 /** Embedded Postgres: zero setup for development, tests and evals. Pass nothing for in-memory. */
 async function openEmbedded(dataDir?: string): Promise<Db> {
   if (dataDir) await mkdir(dataDir, { recursive: true });
-  const lite = await PGlite.create(dataDir ? { dataDir } : {});
-  await lite.exec(await readFile(here('./schema.sql'), 'utf8'));
+  const lite = await (await embedded()).create(dataDir ? { dataDir } : {});
+  await lite.exec(await readFile(here('server/db/schema.sql'), 'utf8'));
   return wrap(lite);
 }
 
@@ -29,14 +37,34 @@ const wrap = (lite: PGlite): Db => ({
     close: () => lite.close(),
 });
 
-async function openServer(url: string): Promise<Db> {
-  const pool = new pg.Pool({ connectionString: url, max: 10 });
-  pool.on('error', (error) => console.error('postgres pool error', error.message));
-  await pool.query(await readFile(here('./schema.sql'), 'utf8'));
+type Address = string | (() => string);
+
+async function openServer(url: Address): Promise<Db> {
+  const read = () => (typeof url === 'string' ? url : url());
+  const open = () => {
+    const fresh = new pg.Pool({ connectionString: address, max: config.serverless ? 4 : 10 });
+    fresh.on('error', (error) => console.error('postgres pool error', error.message));
+    return fresh;
+  };
+  let address = read();
+  let current = open();
+  let usedAt = Date.now();
+  /** A function is frozen between requests, and its connections may be dead when it wakes. Start again after a pause. */
+  const pool = () => {
+    const latest = read();
+    if (latest !== address || (config.serverless && Date.now() - usedAt > 20_000)) {
+      address = latest;
+      void current.end().catch(() => {});
+      current = open();
+    }
+    usedAt = Date.now();
+    return current;
+  };
+  await prepare(current);
   return {
-    query: async <T>(sql: string, params: unknown[] = []) => (await pool.query(sql, params)).rows as T[],
+    query: async <T>(sql: string, params: unknown[] = []) => (await pool().query(sql, params)).rows as T[],
     async tx(work) {
-      const client = await pool.connect();
+      const client = await pool().connect();
       try {
         await client.query('begin');
         const result = await work({ query: async <T>(sql: string, params: unknown[] = []) => (await client.query(sql, params)).rows as T[] });
@@ -49,17 +77,43 @@ async function openServer(url: string): Promise<Db> {
         client.release();
       }
     },
-    close: () => pool.end(),
+    close: () => current.end(),
   };
 }
 
-export async function openDb(options: { url?: string; dataDir?: string } = {}): Promise<Db> {
+/** Applies the schema once per version. The lock keeps instances that start together from colliding. */
+async function prepare(pool: pg.Pool): Promise<void> {
+  const schema = await readFile(here('server/db/schema.sql'), 'utf8');
+  const version = createHash('sha256').update(schema).digest('hex');
+  const applied = async (q: pg.Pool | pg.PoolClient) =>
+    (await q.query(`select to_regclass('schema_version') is not null as known`)).rows[0].known
+    && (await q.query('select 1 from schema_version where version = $1', [version])).rows.length > 0;
+  if (await applied(pool)) return;
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    await client.query('select pg_advisory_xact_lock(8447301)');
+    if (!(await applied(client))) {
+      await client.query(schema);
+      await client.query('create table if not exists schema_version (version text primary key, applied_at timestamptz not null default now())');
+      await client.query('insert into schema_version (version) values ($1)', [version]);
+    }
+    await client.query('commit');
+  } catch (error) {
+    await client.query('rollback');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+export async function openDb(options: { url?: Address; dataDir?: string } = {}): Promise<Db> {
   const db = options.url ? await openServer(options.url) : await openEmbedded(options.dataDir);
   await seed(db);
   return db;
 }
 
-const load = async <T>(file: string): Promise<T> => JSON.parse(await readFile(here(`../../data/${file}`), 'utf8')) as T;
+const load = async <T>(file: string): Promise<T> => JSON.parse(await readFile(here(`data/${file}`), 'utf8')) as T;
 
 async function seed(db: Db): Promise<void> {
   const [row] = await db.query<{ n: number }>('select count(*)::int as n from dishes');
@@ -87,20 +141,20 @@ async function seed(db: Db): Promise<void> {
  * cached on disk, keyed by the schema and data it was built from.
  */
 export async function openScratchDb(): Promise<Db> {
-  const inputs = await Promise.all(['./schema.sql', './index.ts', '../../data/restaurants.json', '../../data/dishes.json'].map((f) => readFile(here(f))));
+  const inputs = await Promise.all(['server/db/schema.sql', 'server/db/index.ts', 'data/restaurants.json', 'data/dishes.json'].map((f) => readFile(here(f))));
   const hash = createHash('sha256');
   for (const input of inputs) hash.update(input);
-  const folder = here('../../node_modules/.cache/twiggy/');
-  const file = new URL(`${hash.digest('hex').slice(0, 16)}.tar`, folder);
+  const folder = here('node_modules/.cache/twiggy');
+  const file = join(folder, `${hash.digest('hex').slice(0, 16)}.tar`);
   const cached = await readFile(file).catch(() => null);
-  if (cached) return wrap(await PGlite.create({ loadDataDir: new Blob([cached]) }));
+  if (cached) return wrap(await (await embedded()).create({ loadDataDir: new Blob([cached]) }));
 
-  const lite = await PGlite.create();
-  await lite.exec(await readFile(here('./schema.sql'), 'utf8'));
+  const lite = await (await embedded()).create();
+  await lite.exec(await readFile(here('server/db/schema.sql'), 'utf8'));
   await seed(wrap(lite));
   await mkdir(folder, { recursive: true });
   // Written aside and renamed, so a parallel run never reads half a file.
-  const partial = new URL(`${process.pid}.partial`, folder);
+  const partial = join(folder, `${process.pid}.partial`);
   await writeFile(partial, Buffer.from(await (await lite.dumpDataDir('none')).arrayBuffer()));
   await rename(partial, file);
   return wrap(lite);

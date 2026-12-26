@@ -7,7 +7,7 @@ export type { CartResult, GenieEvent, OrderResult, Option, TraceStep, TurnResult
 export interface Profile {
   name: string; diet: Diet; allergens: string[]; budget: number | null; city: City; address_line: string; lat: number; lng: number;
 }
-export interface Me { profile: Profile; genie: string; mcp_url: string }
+export interface Me { profile: Profile; genie: string; live: boolean; mcp_url: string }
 export interface OrderSummary { order_id: string; status: string; total: number; placed_at: string; restaurant: string; summary: string }
 
 export class ApiError extends Error {

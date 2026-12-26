@@ -17,5 +17,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["server", "web/src", "evals", "tests"]
+  "include": ["server", "netlify", "web/src", "evals", "tests"]
 }

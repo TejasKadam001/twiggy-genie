@@ -96,7 +96,7 @@ export function createApp(s: Services, options: { chat?: Chat | null } = {}) {
   });
   app.get('/api/me', user, async (c) => {
     const { user_id: _, ...profile } = await s.auth.profile(c.var.identity.userId);
-    return c.json({ profile, genie: genie.brain, mcp_url: `${config.publicUrl}/mcp` });
+    return c.json({ profile, genie: genie.brain, live: !config.serverless, mcp_url: `${config.publicUrl}/mcp` });
   });
   app.put('/api/me', accountOnly, async (c) => {
     const { user_id: _, ...profile } = await s.auth.updateProfile(c.var.identity.userId, await body(c, profileInput));
@@ -157,7 +157,7 @@ export function createApp(s: Services, options: { chat?: Chat | null } = {}) {
   });
 
   /** Live cart and order updates, from any client of this account. */
-  app.get('/api/events', user, (c) => streamSSE(c, async (stream) => {
+  app.get('/api/events', user, (c) => config.serverless ? c.body(null, 204) : streamSSE(c, async (stream) => {
     const pending: LiveEvent[] = [];
     let wake = () => {};
     const stop = subscribe(c.var.identity.userId, (event) => { pending.push(event); wake(); });
@@ -191,6 +191,8 @@ export function createApp(s: Services, options: { chat?: Chat | null } = {}) {
   });
 
   app.all('/api/*', () => { throw new AppError('NOT_FOUND', 'No such endpoint.'); });
+
+  if (config.serverless) return app; // the host serves the files itself
 
   // The built web app, with a fallback so that deep links work.
   app.use('/assets/*', async (c, next) => { await next(); c.header('Cache-Control', 'public, max-age=31536000, immutable'); });

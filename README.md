@@ -2,11 +2,13 @@
 
 Order food from any AI assistant, over MCP, without trusting the assistant.
 
+**Live:** https://ask-twiggy-genie.netlify.app (no account needed) · **MCP endpoint:** `https://ask-twiggy-genie.netlify.app/mcp`
+
 Twiggy is a food delivery backend for six Indian cities. It exposes search, cart and ordering as MCP tools, so a user can say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian" in Claude, Cursor or Twiggy's own web agent, Genie. The rules that matter (allergens, diet, spending, confirmation) are enforced by the server in code. A confused, careless or manipulated model cannot get past them.
 
 ![The front page. Type a craving, and every dish that breaks one of your rules flies off the leaf until one is left.](docs/images/home.jpg)
 
-![Genie finds a dish, swaps it for a milder one and waits for a yes. The tool calls and the live cart are visible.](docs/images/chat.jpg)
+![Genie finds a dish, adds it and waits for a yes. The tool calls and the live cart are visible.](docs/images/chat.jpg)
 
 **Contents:** [Quick start](#quick-start) · [What it does](#what-it-does) · [How it fits together](#how-it-fits-together) · [The spending gate](#the-spending-gate) · [Safety](#safety-rules-in-code) · [Connect a client](#connect-an-mcp-client) · [Tools](#mcp-tools) · [Evals](#evals) · [Tests](#tests) · [Deploy](#deploy) · [Limits](#known-limits)
 
@@ -20,7 +22,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:8787 and choose **Try it now** for a guest session, or create an account. The 120 restaurants and 3,000 dishes are loaded into an embedded Postgres on the first start.
+Open http://localhost:8787 and type what you feel like eating for a guest session, or create an account. The 120 restaurants and 3,000 dishes are loaded into an embedded Postgres on the first start.
 
 Without a model key, Genie runs on a rule-based planner. To use a model, copy `.env.example` to `.env` and set three values:
 
@@ -282,11 +284,14 @@ node scripts/talk.ts '{"diet":"veg","city":"Mumbai"}' "paneer biryani" "make it 
 
 ## Deploy
 
-The app is one container and needs one Postgres.
+The app is one service and needs one Postgres.
 
+- **Netlify, where the live site runs:** `netlify deploy --prod`. [netlify.toml](netlify.toml) publishes the web app, and [one function](netlify/functions/server.ts) runs the same server code. Netlify Database is created on the first deploy. For a draft, use `netlify deploy --context deploy-preview --alias main`, so that it gets a database branch of its own.
 - **Render, free plan:** create a blueprint from [render.yaml](render.yaml) and paste a Postgres URL, for example from Neon. The public URL is picked up automatically. The database is not optional here: the embedded one needs about 1.5 GB of memory, and the free plan has 512 MB.
 - **Docker:** `docker compose up --build`
 - **Anywhere else:** set `DATABASE_URL` and `PUBLIC_URL`, run `npm run build`, then `npm start`.
+
+A function lives for one request, so on Netlify the server cannot push updates to the browser. The page asks for them instead, and only while somebody is using it, so an idle tab lets the database sleep.
 
 A free host may sleep when idle. Orders catch up exactly when it wakes, because each status time is computed from the schedule.
 
@@ -309,7 +314,7 @@ tests/        unit, contract, agent and HTTP tests
 
 - An outside assistant could show a preview and answer it by itself. The server guarantees that a preview happened and that the order matches it. Only the client can prove that a person said yes. Genie proves it in its runtime.
 - Allergen safety depends on the restaurant's data. For allergens the dataset does not track, such as sesame, Twiggy checks dish names and tells the user that this is all it can do.
-- Live updates and rate limits are held in memory, which suits one instance. [ARCHITECTURE.md](ARCHITECTURE.md#scaling-out) says what to change for more.
+- Live updates and rate limits are held in memory, which suits one instance. On Netlify the page polls instead, and a rate limit counts per function instance. [ARCHITECTURE.md](ARCHITECTURE.md#scaling-out) says what to change for more.
 - `POST /api/eval/token` is open, because the brief requires it. It can only create new, empty users. Set `EVAL_TOKENS=off` to remove it.
 - Voice uses the browser's speech recognition, which not every browser supports.
 - There is no payment step and no email verification.
