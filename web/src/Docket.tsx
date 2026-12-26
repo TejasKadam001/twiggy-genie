@@ -1,6 +1,8 @@
 /** The live cart. After ordering, the tracking card appears above it. */
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { api, rupees, type CartResult, type OrderResult } from './api.ts';
+import { DishArt, Scooter } from './Dish.tsx';
+import { useTicker } from './motion.ts';
 import { Problem, VegMark } from './ui.tsx';
 
 const STAGES = [
@@ -19,6 +21,7 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
     setLink(url);
     await navigator.clipboard?.writeText(url).catch(() => {});
   });
+  const total = useTicker(cart?.total ?? 0);
   const filled = cart !== null && cart.items.length > 0;
 
   return (
@@ -28,9 +31,9 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
           <header><h2>{order.restaurant.name}</h2><span className="num">#{order.order_id.slice(-5).toUpperCase()}</span></header>
           {order.status === 'CANCELLED' ? <p className="cancelled">Cancelled. You will not be charged.</p> : (
             <>
-              <div className="grain eta">
+              <div className="eta">
                 <p>{order.status === 'DELIVERED' ? <b>Delivered</b> : <><b className="num">{order.minutes_remaining}</b> min to go</>}</p>
-                <div className="ticks" aria-hidden="true">{Array.from({ length: 33 }, (_, i) => <i key={i} className={`${i % 8 === 0 ? 'long' : ''} ${i <= STAGES.findIndex(([s]) => s === order.status) * 8 ? 'on' : ''}`} />)}</div>
+                <div className="lane" style={{ '--at': STAGES.findIndex(([s]) => s === order.status) / 4 } as CSSProperties} aria-hidden="true"><Scooter /></div>
               </div>
               <ol className="stages">
                 {STAGES.map(([status, label]) => {
@@ -55,7 +58,7 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
             <>
               <ul className="lines">
                 {cart.items.map((item) => (
-                  <li key={item.line_id}>
+                  <li key={item.line_id}><DishArt name={item.name} />
                     <p className="line"><span><VegMark type={item.veg_type} /> {item.name}</span><i /><span className="num">{rupees(item.line_total)}</span></p>
                     <div className="stepper">
                       <button aria-label={`One less ${item.name}`} disabled={busy} onClick={() => setQuantity(item, item.quantity - 1)}>−</button>
@@ -66,7 +69,7 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
                   </li>
                 ))}
               </ul>
-              <p className="line total"><span>Total</span><i /><span className="num">{rupees(cart.total)}</span></p>
+              <p className="line total"><span>Total</span><i /><span className="num">{rupees(total)}</span></p>
               {cart.warnings.map((w) => <p key={w} className="notice">{w}</p>)}
               <div className="actions">
                 <button className="primary" disabled={busy} onClick={onCheckout}>Review order</button>

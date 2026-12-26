@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { api, type City, type Me, type Profile } from './api.ts';
+import { DishArt } from './Dish.tsx';
 import { FoodFields, Logo, Problem } from './ui.tsx';
 
 const CITIES: City[] = ['Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune'];
@@ -66,9 +67,9 @@ export function SignIn({ onDone, note, start = 'signup' }: { onDone: () => void;
           {creating ? 'I already have an account' : 'Create an account instead'}
         </button>
       </form>
-      <section className="grain pitch">
-        <p className="big">Orders only after you say yes.</p>
-        <p>Your diet, allergies and budget are checked by the server on every search, every cart change and every order.</p>
+      <section className="pitch">
+        {['Veg Dum Biryani', 'Masala Dosa', 'Kadai Paneer'].map((name, n) => <span key={name} style={{ '--n': n } as CSSProperties}><DishArt name={name} /></span>)}
+        <p>Nothing is ordered until you say yes.</p>
       </section>
     </main>
   );

@@ -4,7 +4,7 @@ Order food from any AI assistant, over MCP, without trusting the assistant.
 
 Twiggy is a food delivery backend for six Indian cities. It exposes search, cart and ordering as MCP tools, so a user can say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian" in Claude, Cursor or Twiggy's own web agent, Genie. The rules that matter (allergens, diet, spending, confirmation) are enforced by the server in code. A confused, careless or manipulated model cannot get past them.
 
-![The front page. Drag the ruler to see when an order needs a second yes.](docs/images/home.jpg)
+![The front page. Type a craving, and every dish that breaks one of your rules flies off the leaf until one is left.](docs/images/home.jpg)
 
 ![Genie finds a dish, swaps it for a milder one and waits for a yes. The tool calls and the live cart are visible.](docs/images/chat.jpg)
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { api, rupees, type Diet } from './api.ts';
+import { DishArt } from './Dish.tsx';
 import { FoodFields, Logo, Problem, VegMark } from './ui.tsx';
 
 interface GroupDish { dish_id: string; name: string; price: number; veg_type: 'veg' | 'egg' | 'nonveg'; spice_level: number; allergens: string[]; rating: number; allowed: boolean; reasons: string[] }
@@ -70,8 +71,8 @@ export function Group({ code }: { code: string }) {
         <ul>
           {view.dishes.map((d) => (
             <li key={d.dish_id} className={d.allowed ? '' : 'off'}>
-              <VegMark type={d.veg_type} />
-              <span><b>{d.name}</b><small>{d.allowed ? `Rated ${d.rating}, spice ${d.spice_level} of 5` : d.reasons.join(', ')}</small></span>
+              <DishArt name={d.name} />
+              <span><b><VegMark type={d.veg_type} /> {d.name}</b><small>{d.allowed ? `Rated ${d.rating}, spice ${d.spice_level} of 5` : d.reasons.join(', ')}</small></span>
               <span className="num">{rupees(d.price)}</span>
               <button className="quiet" disabled={!d.allowed} aria-label={`Add ${d.name}`} onClick={() => act(api('POST', `/api/group/${code}/items`, { dish_id: d.dish_id }, headers))}>Add</button>
             </li>
@@ -83,7 +84,7 @@ export function Group({ code }: { code: string }) {
           <header><h2>Everyone's dishes</h2></header>
           <ul className="lines">
             {view.items.map((i, n) => (
-              <li key={n}>
+              <li key={n}><DishArt name={i.name} />
                 <p className="line"><span>{i.quantity} x {i.name}</span><i /><span className="num">{rupees(i.line_total)}</span></p>
                 <div className="stepper"><small>{i.mine ? 'You' : i.added_by}</small>
                   {i.mine && <button className="link" onClick={() => act(api('PATCH', `/api/group/${code}/items/${i.dish_id}`, { quantity: i.quantity - 1 }, headers))}>Remove one</button>}</div>

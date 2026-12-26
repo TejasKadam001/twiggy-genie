@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { api, chat, rupees, type CartResult, type Me, type OrderResult, type OrderSummary, type Option, type Profile, type TraceStep, type TurnResult } from './api.ts';
 import { ConnectDialog, ProfileDialog } from './Account.tsx';
 import { Docket } from './Docket.tsx';
+import { DishArt } from './Dish.tsx';
 import { Logo, Problem, VegMark } from './ui.tsx';
 import { canListen, canSpeak, hush, listen, speak } from './voice.ts';
 
@@ -14,6 +15,8 @@ const STATUS_TEXT: Record<string, string> = {
   ACCEPTED: 'The restaurant accepted your order.', PREPARING: 'Your food is being prepared.', OUT_FOR_DELIVERY: 'Your order is out for delivery.',
   DELIVERED: 'Delivered. Enjoy your meal.', CANCELLED: 'Your order was cancelled.',
 };
+/** What a visitor typed on the front page, sent as soon as the chat opens. */
+export const FIRST_MESSAGE = 'twiggy_first';
 let nextKey = 0;
 const message = (role: Message['role'], text: string, rest: Partial<Message> = {}): Message => ({ key: nextKey++, role, text, steps: [], ...rest });
 
@@ -35,6 +38,14 @@ function Trace({ steps, live }: { steps: Step[]; live: boolean }) {
   );
 }
 
+function Burst() {
+  return <div className="burst" aria-hidden="true">{Array.from({ length: 34 }, (_, n) => {
+    const angle = n * 2.4;
+    const reach = 22 + (n % 7) * 5;
+    return <i key={n} style={{ '--n': n, '--dx': `${Math.cos(angle) * reach}vw`, '--dy': `${Math.sin(angle) * reach - 14}vh`, '--turn': `${n * 97}deg` } as CSSProperties} />;
+  })}</div>;
+}
+
 export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Profile) => void; onSignOut: () => void }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [cart, setCart] = useState<CartResult | null>(null);
@@ -47,6 +58,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
   const [dialog, setDialog] = useState<'profile' | 'connect' | null>(null);
   const [idea, setIdea] = useState<{ reason: string; cuisines: string[] } | null>(null);
   const [slipOpen, setSlipOpen] = useState(false);
+  const [party, setParty] = useState(0);
   const log = useRef<HTMLDivElement>(null);
   const stopListening = useRef(() => {});
   const sending = useRef(false);
@@ -108,7 +120,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
           const { reply, options, preview, outcome, order: placed, cart: latest } = event.result;
           update((m) => ({ ...m, text: reply, options, preview: outcome === 'previewed' ? preview : null, again: outcome === 'asked_again', brain: event.result.brain }));
           if (latest) setCart(latest);
-          if (placed) setOrder(placed);
+          if (placed) { setOrder(placed); setParty((n) => n + 1); }
           if (aloud) speak(reply);
         }
       });
@@ -117,6 +129,12 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
       setMessages((all) => all.filter((m) => m.key !== answer.key || m.text));
     } finally { sending.current = false; setBusy(false); }
   }
+
+  useEffect(() => {
+    const first = sessionStorage.getItem(FIRST_MESSAGE);
+    sessionStorage.removeItem(FIRST_MESSAGE);
+    if (first) void send(first);
+  }, []);
 
   function talk() {
     if (listening) { stopListening.current(); return; }
@@ -153,7 +171,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
             <section className="welcome">
               <h1>What are you hungry for?</h1>
               <p className="lead">{idea ? `${idea.reason}. ` : ''}Ask in English or Hinglish. Genie follows your {me.profile.diet === 'nonveg' ? 'preferences' : `${me.profile.diet} diet`}{me.profile.allergens.length > 0 ? ' and avoids your allergens' : ''}.</p>
-              <ul>{starters.map((s) => <li key={s}><button onClick={() => void send(s)}>{s}</button></li>)}</ul>
+              <ul>{starters.map((s, i) => <li key={s}><button onClick={() => void send(s)}><DishArt name={['Mysore Masala Dosa', 'Paneer Butter Masala', 'Quinoa Salad', 'Dal Makhani'][i]!} />{s}</button></li>)}</ul>
             </section>
           )}
           {messages.map((m, i) => {
@@ -163,12 +181,12 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
             return (
               <article key={m.key} className="reply">
                 <Trace steps={m.steps} live={last} />
-                {m.text ? <p>{m.text}</p> : <p className="thinking">Looking</p>}
+                {m.text ? <p>{m.text}</p> : <p className="thinking"><DishArt name="Dal Makhani" />Looking</p>}
                 {m.options && m.options.length > 0 && (
                   <ul className="options">
                     {m.options.map((o, n) => (
                       <li key={o.id}><button disabled={busy} onClick={() => void send(`option ${n + 1}`)}>
-                        {o.veg_type && <VegMark type={o.veg_type} />}<b>{o.label}</b><span>{o.detail}</span>
+                        <DishArt name={o.label} /><b>{o.veg_type && <VegMark type={o.veg_type} />} {o.label}</b><small>{o.detail}</small>
                         {o.price !== null && <span className="num">{rupees(o.price)}, {o.eta} min</span>}
                       </button></li>
                     ))}
@@ -176,7 +194,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
                 )}
                 {(m.preview || m.again) && last && (
                   <div className="actions">
-                    <button className="primary" disabled={busy} onClick={() => void send('Yes')}>{m.again ? 'Yes, order it' : `Yes, order for ${rupees(m.preview!.cart.total)}`}</button>
+                    <button className="yes" disabled={busy} onClick={() => void send('Yes')}>{m.again ? 'Yes, order it' : `Yes, order for ${rupees(m.preview!.cart.total)}`}</button>
                     <button className="quiet" disabled={busy} onClick={() => void send('No')}>Not yet</button>
                   </div>
                 )}
@@ -203,6 +221,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
         </button>
         <Docket cart={cart} order={order} onCart={setCart} onOrder={setOrder} busy={busy} onCheckout={() => { setSlipOpen(false); void send('checkout'); }} />
       </div>
+      {party > 0 && <Burst key={party} />}
       {dialog === 'profile' && <ProfileDialog me={me} onClose={() => setDialog(null)} onSaved={(p) => { onProfile(p); void loadCart(); }} />}
       {dialog === 'connect' && <ConnectDialog me={me} onClose={() => setDialog(null)} />}
     </div>
