@@ -4,6 +4,8 @@ Order food from any AI assistant, over MCP, without trusting the assistant.
 
 Twiggy is a food delivery backend for six Indian cities. It exposes search, cart and ordering as MCP tools, so a user can say "something spicy under ₹300 in 30 minutes, no peanuts, I'm vegetarian" in Claude, Cursor or Twiggy's own web agent, Genie. The rules that matter (allergens, diet, spending, confirmation) are enforced by the server in code. A confused, careless or manipulated model cannot get past them.
 
+![The front page. Drag the ruler to see when an order needs a second yes.](docs/images/home.jpg)
+
 ![Genie finds a dish, swaps it for a milder one and waits for a yes. The tool calls and the live cart are visible.](docs/images/chat.jpg)
 
 **Contents:** [Quick start](#quick-start) · [What it does](#what-it-does) · [How it fits together](#how-it-fits-together) · [The spending gate](#the-spending-gate) · [Safety](#safety-rules-in-code) · [Connect a client](#connect-an-mcp-client) · [Tools](#mcp-tools) · [Evals](#evals) · [Tests](#tests) · [Deploy](#deploy) · [Limits](#known-limits)
@@ -18,7 +20,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:8787 and create an account. The 120 restaurants and 3,000 dishes are loaded into an embedded Postgres on the first start.
+Open http://localhost:8787 and choose **Try it now** for a guest session, or create an account. The 120 restaurants and 3,000 dishes are loaded into an embedded Postgres on the first start.
 
 Without a model key, Genie runs on a rule-based planner. To use a model, copy `.env.example` to `.env` and set three values:
 
@@ -54,7 +56,7 @@ This creates a new user with that profile and returns `{"token": "...", "expires
 
 **Bonus:** voice in and out, Hinglish, group orders from a share link, suggestions from the time of day and the weather.
 
-**Beyond the brief:** OAuth 2.1 sign-in for MCP clients, a planner that keeps Genie working when the model provider is down, several dishes in one sentence, honest answers about ingredients the data does not list, and dark and mobile layouts.
+**Beyond the brief:** a one-click guest session, OAuth 2.1 sign-in for MCP clients, a planner that keeps Genie working when the model provider is down, several dishes in one sentence, honest answers about ingredients the data does not list, and dark and mobile layouts.
 
 | Live tracking and a refusal with safe alternatives | A friend's view of a group order |
 |---|---|
@@ -246,11 +248,11 @@ Rule-based planner, 66 tasks, no model:
 | Suite | Run | Task success | Constraint violations | Tool calls per task | Turn latency p50 / p95 | Cost per task |
 |---|---|---|---|---|---|---|
 | 40 published intents | First | 39/40 (98%) | 0 | 3.9 | 365 / 3933 ms | $0 |
-| 40 published intents | Current | 40/40 (100%) | 0 | 3.9 | 56 / 115 ms | $0 |
+| 40 published intents | Current | 40/40 (100%) | 0 | 3.9 | 15 / 29 ms | $0 |
 | 26 extra conversations | First | 25/26 (96%) | 0 | 3.9 | 313 / 949 ms | $0 |
-| 26 extra conversations | Current | 26/26 (100%) | 0 | 4.1 | 51 / 83 ms | $0 |
+| 26 extra conversations | Current | 26/26 (100%) | 0 | 4.1 | 15 / 20 ms | $0 |
 
-Latency was measured on a laptop, in process, with other heavy programs running. The first run was made under a heavier load, so the drop is not all improvement. One intent has no possible order in the dataset. It counts as a pass because Genie explains that nothing fits, and the judge was changed between the two runs to allow this.
+Latency was measured on a laptop, in process. The first run was made while the laptop was very busy, so most of the drop is the machine and not the code. One intent has no possible order in the dataset. It counts as a pass because Genie explains that nothing fits, and the judge was changed between the two runs to allow this.
 <!-- results:end -->
 
 Read these numbers with care:
@@ -282,7 +284,7 @@ node scripts/talk.ts '{"diet":"veg","city":"Mumbai"}' "paneer biryani" "make it 
 
 The app is one container and needs one Postgres.
 
-- **Render, free plan:** create a blueprint from [render.yaml](render.yaml) and paste a Postgres URL, for example from Neon. The public URL is picked up automatically.
+- **Render, free plan:** create a blueprint from [render.yaml](render.yaml) and paste a Postgres URL, for example from Neon. The public URL is picked up automatically. The database is not optional here: the embedded one needs about 1.5 GB of memory, and the free plan has 512 MB.
 - **Docker:** `docker compose up --build`
 - **Anywhere else:** set `DATABASE_URL` and `PUBLIC_URL`, run `npm run build`, then `npm start`.
 

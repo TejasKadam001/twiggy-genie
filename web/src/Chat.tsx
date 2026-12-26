@@ -131,7 +131,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
 
   const starters = [
     'Something spicy under ₹300 in 30 minutes',
-    ...(idea?.cuisines[0] ? [`Best rated ${idea.cuisines[0].toLowerCase()} near me`] : []),
+    ...(idea?.cuisines[0] ? [`Best rated ${(/food|desserts/i.test(idea.cuisines[0]) ? idea.cuisines[0].toLowerCase() : `${idea.cuisines[0]} food`)} near me`] : []),
     'Kuch halka khana hai, 250 ke andar', 'My usual',
   ];
 
@@ -152,7 +152,7 @@ export function Chat({ me, onProfile, onSignOut }: { me: Me; onProfile: (p: Prof
           {messages.length === 0 && (
             <section className="welcome">
               <h1>What are you hungry for?</h1>
-              <p>{idea ? `${idea.reason}. ` : ''}Ask in English or Hinglish. Genie follows your {me.profile.diet === 'nonveg' ? 'preferences' : `${me.profile.diet} diet`}{me.profile.allergens.length > 0 ? ' and avoids your allergens' : ''}.</p>
+              <p className="lead">{idea ? `${idea.reason}. ` : ''}Ask in English or Hinglish. Genie follows your {me.profile.diet === 'nonveg' ? 'preferences' : `${me.profile.diet} diet`}{me.profile.allergens.length > 0 ? ' and avoids your allergens' : ''}.</p>
               <ul>{starters.map((s) => <li key={s}><button onClick={() => void send(s)}>{s}</button></li>)}</ul>
             </section>
           )}

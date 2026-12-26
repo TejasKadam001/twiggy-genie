@@ -29,14 +29,15 @@ function ProfileFields({ value, onChange }: { value: Profile; onChange: (p: Prof
   );
 }
 
-export function SignIn({ onDone, note }: { onDone: () => void; note?: ReactNode }) {
-  const [mode, setMode] = useState<'signup' | 'login'>('signup');
+export function SignIn({ onDone, note, start = 'signup' }: { onDone: () => void; note?: ReactNode; start?: 'signup' | 'login' }) {
+  const [mode, setMode] = useState(start);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [profile, setProfile] = useState(BLANK);
   const [problem, setProblem] = useState('');
   const [busy, setBusy] = useState(false);
   const creating = mode === 'signup';
+  useEffect(() => { scrollTo(0, 0); }, []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -50,14 +51,10 @@ export function SignIn({ onDone, note }: { onDone: () => void; note?: ReactNode 
 
   return (
     <main className="signin">
-      <section className="pitch">
-        <Logo />
-        <h1>Say what you feel like eating.</h1>
-        <p>Genie finds it, checks it against your diet and allergies, and orders only after you say yes.</p>
-      </section>
       <form className="sheet" onSubmit={submit}>
+        <a href="/" aria-label="Twiggy Genie home"><Logo /></a>
         {note}
-        <h2>{creating ? 'Create your account' : 'Log in'}</h2>
+        <h1>{creating ? 'Tell Genie how you eat' : 'Welcome back'}</h1>
         <div className="row">
           <label>Email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
           <label>Password<input type="password" required minLength={creating ? 8 : 1} autoComplete={creating ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} /></label>
@@ -69,6 +66,10 @@ export function SignIn({ onDone, note }: { onDone: () => void; note?: ReactNode 
           {creating ? 'I already have an account' : 'Create an account instead'}
         </button>
       </form>
+      <section className="grain pitch">
+        <p className="big">Orders only after you say yes.</p>
+        <p>Your diet, allergies and budget are checked by the server on every search, every cart change and every order.</p>
+      </section>
     </main>
   );
 }

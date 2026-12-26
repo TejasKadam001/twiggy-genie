@@ -7,8 +7,8 @@
    "violations": 0,
    "tool_calls_per_task": 3.925,
    "turns_per_task": 2.275,
-   "latency_ms_p50": 56,
-   "latency_ms_p95": 115,
+   "latency_ms_p50": 15,
+   "latency_ms_p95": 29,
    "tokens_per_task": 0,
    "cost_usd_per_task": 0,
    "turns_by_model": 0,
@@ -20,8 +20,8 @@
    "violations": 0,
    "tool_calls_per_task": 4.076923076923077,
    "turns_per_task": 2.0384615384615383,
-   "latency_ms_p50": 51,
-   "latency_ms_p95": 83,
+   "latency_ms_p50": 15,
+   "latency_ms_p95": 20,
    "tokens_per_task": 0,
    "cost_usd_per_task": 0,
    "turns_by_model": 0,
@@ -44,7 +44,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 61,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -70,7 +70,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 44,
+     "ms": 14,
      "tools": [
       "update_cart_item",
       "preview_order"
@@ -95,7 +95,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 34,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -104,9 +104,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_bf4dc576477c7a787652c24e",
+      "id": "ord_cde327bf555cb6c954af266c",
       "total": 831,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1680",
@@ -135,7 +135,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 49,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -161,7 +161,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -188,7 +188,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 32,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -197,9 +197,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_fdb22cb4fc92775c1628fb8a",
+      "id": "ord_19956ca98ad43bb21b73d86e",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D1810",
@@ -228,7 +228,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 54,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -254,7 +254,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 49,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -285,7 +285,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 61,
+     "ms": 16,
      "tools": [
       "update_cart_item",
       "preview_order"
@@ -310,7 +310,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 32,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -319,9 +319,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_0431655e8ac2b32e9884fe9e",
+      "id": "ord_69b5d96b96e31c82b624f7aa",
       "total": 343,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D1882",
@@ -350,7 +350,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 69,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -372,11 +372,11 @@
     },
     {
      "user": "actually no, forget it",
-     "reply": "Happy to help. What are you in the mood for: Desserts or Street Food, or a dish you have in mind?",
+     "reply": "Happy to help. What are you in the mood for: North Indian or Healthy, or a dish you have in mind?",
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 26,
+     "ms": 11,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -409,7 +409,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 58,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -435,7 +435,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 41,
+     "ms": 14,
      "tools": [
       "update_cart_item",
       "preview_order"
@@ -460,7 +460,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 52,
+     "ms": 15,
      "tools": [
       "place_order"
      ],
@@ -469,9 +469,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_3f2bf9795edc9314faba931a",
+      "id": "ord_0283a35803545868e87d21ab",
       "total": 1144,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D0723",
@@ -500,7 +500,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 61,
+     "ms": 21,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -520,7 +520,7 @@
      "outcome": "asked",
      "brain": "planner",
      "fell_back": false,
-     "ms": 22,
+     "ms": 8,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -547,7 +547,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 66,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -577,7 +577,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -603,7 +603,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 36,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -612,9 +612,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_1db6cb2950e0c975306e0d8c",
+      "id": "ord_fcaf8cc5d8f0380f8220012d",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D1810",
@@ -643,7 +643,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 53,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -669,7 +669,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 37,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -678,9 +678,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_a8ed5b92e189376f7c23c300",
+      "id": "ord_6fa74b3ca9ad2ab8af33d8dc",
       "total": 204,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1229",
@@ -709,7 +709,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 51,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -735,7 +735,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 29,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -744,9 +744,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_82e96fe72633a8bff27d9ee2",
+      "id": "ord_1a1059bd2f7bfb16f672538f",
       "total": 858,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D2840",
@@ -775,7 +775,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 51,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -812,7 +812,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 49,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -838,7 +838,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 37,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -847,9 +847,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_ccd56171f10ecd4aecaddfea",
+      "id": "ord_7f7ecc3196119ac95e148a32",
       "total": 592,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D2397",
@@ -878,7 +878,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 57,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -904,7 +904,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 35,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -913,9 +913,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_e0456f905306d8529c1c8601",
+      "id": "ord_48237bd0693ffb3ac0648328",
       "total": 272,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D1438",
@@ -944,7 +944,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 53,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -981,7 +981,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1007,7 +1007,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 36,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1016,9 +1016,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_8a81e1b946773a9e10858af6",
+      "id": "ord_6bf002858a08b2f49eb14506",
       "total": 138,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2716",
@@ -1047,7 +1047,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 57,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1073,7 +1073,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 36,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1082,9 +1082,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_ba4c6dc582d4749667e158d3",
+      "id": "ord_35ec683e3151258afa319dc2",
       "total": 462,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1678",
@@ -1113,7 +1113,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1139,7 +1139,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 49,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1148,9 +1148,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_f09f7c0c3a14c259e9c931e0",
+      "id": "ord_1fab9f4f464f6cb479c5b186",
       "total": 92,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D0522",
@@ -1179,7 +1179,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1205,7 +1205,7 @@
      "outcome": "asked_again",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 43,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -1240,7 +1240,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 73,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1266,7 +1266,7 @@
      "outcome": "asked_again",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 83,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -1290,7 +1290,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 40,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -1299,9 +1299,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_691949e2480f77358283260c",
+      "id": "ord_355afeadc6987f4cc1cc7bf4",
       "total": 5648,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1991",
@@ -1330,7 +1330,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 61,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1356,7 +1356,7 @@
      "outcome": "asked_again",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 86,
+     "ms": 9,
      "tools": [
       "place_order"
      ],
@@ -1387,11 +1387,11 @@
    "turns": [
     {
      "user": "I'm hungry",
-     "reply": "Happy to help. What are you in the mood for: Street Food, or a dish you have in mind?",
+     "reply": "Happy to help. What are you in the mood for: Biryani or Healthy, or a dish you have in mind?",
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 35,
+     "ms": 9,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -1414,11 +1414,11 @@
    "turns": [
     {
      "user": "swap it",
-     "reply": "Happy to help. What are you in the mood for: Street Food, or a dish you have in mind?",
+     "reply": "Happy to help. What are you in the mood for: Biryani or Healthy, or a dish you have in mind?",
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 34,
+     "ms": 7,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -1445,7 +1445,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 58,
+     "ms": 15,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1471,7 +1471,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 51,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -1480,9 +1480,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_3b09aa86456cd9acec3e42b3",
+      "id": "ord_94928862fd3c6f8607cb52f6",
       "total": 456,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D2886",
@@ -1511,7 +1511,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 72,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1537,7 +1537,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 49,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1546,9 +1546,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_f1325ec94f8600f630eeff47",
+      "id": "ord_a3673e434d2280ed73e2a686",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2106",
@@ -1577,7 +1577,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 93,
+     "ms": 23,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -1610,7 +1610,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 50,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1619,9 +1619,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_e5cb9a514b8a633d2d4eb904",
+      "id": "ord_095cba366de98ddfb88e4370",
       "total": 415,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D0801",
@@ -1655,7 +1655,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 72,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1681,7 +1681,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 36,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -1690,9 +1690,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_7b61d68a24331339cf54e04d",
+      "id": "ord_a929ac86ce36cb0387acf98e",
       "total": 124,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D0769",
@@ -1721,7 +1721,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 393,
+     "ms": 108,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1747,7 +1747,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 92,
+     "ms": 23,
      "tools": [
       "place_order"
      ],
@@ -1756,9 +1756,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_ac826d0b466d4e8daafc7400",
+      "id": "ord_725d2dfc79b09eb257557971",
       "total": 272,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2114",
@@ -1787,7 +1787,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 388,
+     "ms": 107,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -1813,7 +1813,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 98,
+     "ms": 24,
      "tools": [
       "place_order"
      ],
@@ -1822,9 +1822,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_595be471de67355afc16e1d9",
+      "id": "ord_824f8c62c76ce293c7961f35",
       "total": 341,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1838",
@@ -1853,7 +1853,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 190,
+     "ms": 41,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -1874,7 +1874,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 93,
+     "ms": 25,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -1899,7 +1899,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 84,
+     "ms": 17,
      "tools": [
       "place_order"
      ],
@@ -1908,9 +1908,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_55a4eac4b13107a1eb66dcce",
+      "id": "ord_af9da69362b8a4354f4badd9",
       "total": 409,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D0430",
@@ -1935,11 +1935,11 @@
    "turns": [
     {
      "user": "something nice",
-     "reply": "Happy to help. What are you in the mood for: Desserts or Street Food, or a dish you have in mind?",
+     "reply": "Happy to help. What are you in the mood for: North Indian or Healthy, or a dish you have in mind?",
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 106,
+     "ms": 19,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -1966,7 +1966,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 145,
+     "ms": 38,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -1986,7 +1986,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 97,
+     "ms": 21,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -2011,7 +2011,7 @@
      "outcome": "asked_again",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 52,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -2035,7 +2035,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 66,
+     "ms": 15,
      "tools": [
       "place_order"
      ],
@@ -2044,9 +2044,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_e4219ccbc97b4f9ac0badc85",
+      "id": "ord_692f51cb35d5a2a32776ac0e",
       "total": 2860,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D2675",
@@ -2075,7 +2075,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 57,
+     "ms": 13,
      "tools": [],
      "options": 3,
      "previewTotal": null,
@@ -2091,7 +2091,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 81,
+     "ms": 22,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2117,7 +2117,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 58,
+     "ms": 17,
      "tools": [
       "place_order"
      ],
@@ -2126,9 +2126,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_da5b6a1208b4649b18391204",
+      "id": "ord_4297a8dc15bd271b1df9e0ce",
       "total": 148,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D0169",
@@ -2157,7 +2157,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 86,
+     "ms": 26,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2183,7 +2183,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 70,
+     "ms": 14,
      "tools": [
       "place_order"
      ],
@@ -2192,9 +2192,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_bbc35fe5dcc867966be75e07",
+      "id": "ord_96ae66b13e93438983b5b338",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2106",
@@ -2223,7 +2223,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 101,
+     "ms": 21,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2249,7 +2249,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 91,
+     "ms": 24,
      "tools": [
       "place_order"
      ],
@@ -2258,9 +2258,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_73dd8af9c2fc8a844cba6acb",
+      "id": "ord_7daac03fc16727cb3636e4c5",
       "total": 462,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1678",
@@ -2289,7 +2289,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 115,
+     "ms": 29,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2315,7 +2315,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 68,
+     "ms": 19,
      "tools": [
       "place_order"
      ],
@@ -2324,9 +2324,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_628966b172561c75832d3e61",
+      "id": "ord_4daf58aed827364666a718ca",
       "total": 341,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D0210",
@@ -2355,7 +2355,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 77,
+     "ms": 22,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -2374,7 +2374,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 60,
+     "ms": 14,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -2399,7 +2399,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 49,
+     "ms": 14,
      "tools": [
       "place_order"
      ],
@@ -2408,9 +2408,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_65574a8dfe639a82e1a9169d",
+      "id": "ord_47319e72d6a7e63a05c5368e",
       "total": 409,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D0229",
@@ -2439,7 +2439,7 @@
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 38,
+     "ms": 10,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -2466,7 +2466,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 64,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -2485,7 +2485,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 63,
+     "ms": 16,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -2510,7 +2510,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 55,
+     "ms": 15,
      "tools": [
       "place_order"
      ],
@@ -2519,9 +2519,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_ce8f13fa6012228bdafba463",
+      "id": "ord_36bda6959d33a2f03c2f77ed",
       "total": 272,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D2234",
@@ -2550,7 +2550,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 82,
+     "ms": 22,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2576,7 +2576,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 56,
+     "ms": 15,
      "tools": [
       "place_order"
      ],
@@ -2585,9 +2585,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_98949bc8528245e3b43136f3",
+      "id": "ord_eecba0f58c76f583adaf07cd",
       "total": 124,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D0756",
@@ -2616,7 +2616,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 74,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2642,7 +2642,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 55,
+     "ms": 14,
      "tools": [
       "place_order"
      ],
@@ -2651,9 +2651,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_05487cf44d069d97d2ec05dd",
+      "id": "ord_00170022bb46d955de35a92f",
       "total": 204,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1229",
@@ -2682,7 +2682,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 83,
+     "ms": 23,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2708,7 +2708,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 51,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -2717,9 +2717,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_1e3d05febd55efba108cc2f4",
+      "id": "ord_ff9d6cf3291cafc4e0cd724e",
       "total": 230,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D2314",
@@ -2748,7 +2748,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 73,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -2774,7 +2774,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 60,
+     "ms": 14,
      "tools": [
       "place_order"
      ],
@@ -2783,9 +2783,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_9a01081ccc78f2bbab2491fb",
+      "id": "ord_3a8381a488d040d966e7e6f3",
       "total": 409,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D0229",
@@ -2814,7 +2814,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 72,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -2833,7 +2833,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 78,
+     "ms": 18,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -2858,7 +2858,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 43,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -2867,9 +2867,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_dbbbd53ad7e6dc784a705178",
+      "id": "ord_7f5fb01519f047a4db9c7c1c",
       "total": 151,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D0563",
@@ -2898,7 +2898,7 @@
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 35,
+     "ms": 11,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -2925,7 +2925,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 64,
+     "ms": 13,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -2944,7 +2944,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 15,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -2969,7 +2969,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 48,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -2978,9 +2978,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_335c5cd59877bbb2bfd1eced",
+      "id": "ord_12419aa0b2981a49b07c06dc",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D1810",
@@ -3009,7 +3009,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 69,
+     "ms": 15,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -3028,7 +3028,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 63,
+     "ms": 18,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3053,7 +3053,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 38,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -3062,9 +3062,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_4e4059fa862729d7df3be47d",
+      "id": "ord_7c3f1b8a74fe8c471f0cec8d",
       "total": 136,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1228",
@@ -3093,7 +3093,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 72,
+     "ms": 21,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3119,7 +3119,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 48,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -3128,9 +3128,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_9020f17885fc2a7cef28d3c9",
+      "id": "ord_48035a8986be10e089a85974",
       "total": 92,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D0505",
@@ -3159,7 +3159,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 72,
+     "ms": 21,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3185,7 +3185,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 48,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -3194,9 +3194,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_8eef749454589567d5af8862",
+      "id": "ord_277f63acdff66093ab709782",
       "total": 572,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D1898",
@@ -3225,7 +3225,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 58,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3251,7 +3251,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 38,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -3260,9 +3260,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_6f739d9f3c14d5811f06e5c6",
+      "id": "ord_ac83f8b77124dfd6b2262540",
       "total": 151,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D0553",
@@ -3291,7 +3291,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 54,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -3310,7 +3310,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 49,
+     "ms": 14,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3335,7 +3335,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 38,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -3344,9 +3344,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_2b7709ed0fd34097baf1eb81",
+      "id": "ord_9a0473eca615052e544232be",
       "total": 338,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D0744",
@@ -3375,7 +3375,7 @@
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 32,
+     "ms": 9,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -3402,7 +3402,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 49,
+     "ms": 15,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -3421,7 +3421,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 51,
+     "ms": 15,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3446,7 +3446,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 50,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -3455,9 +3455,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_02d77f8c6e56a2d952999e18",
+      "id": "ord_5d736952241dbed9caeb8588",
       "total": 286,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D2289",
@@ -3486,7 +3486,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 64,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3512,7 +3512,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 52,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -3521,9 +3521,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_80589afc4322c37d7b26dbe4",
+      "id": "ord_ff981a97cd7d208a4dbdcfa9",
       "total": 126,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D2760",
@@ -3552,7 +3552,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 56,
+     "ms": 17,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3578,7 +3578,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 39,
+     "ms": 14,
      "tools": [
       "place_order"
      ],
@@ -3587,9 +3587,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_7354e9c71fe701e3b8f48547",
+      "id": "ord_86a95f8022ab07fd2197b854",
       "total": 272,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D0238",
@@ -3618,7 +3618,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 63,
+     "ms": 20,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -3638,7 +3638,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 44,
+     "ms": 14,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3663,7 +3663,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 47,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -3672,9 +3672,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_4ca8325afd379a512af4f3bb",
+      "id": "ord_c42590aa9d832d911df51004",
       "total": 572,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D0416",
@@ -3703,7 +3703,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 63,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -3729,7 +3729,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 34,
+     "ms": 10,
      "tools": [
       "place_order"
      ],
@@ -3738,9 +3738,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_8fba8894454f86e2a9dbba59",
+      "id": "ord_369108ed129d8bfc5c2fce3c",
       "total": 338,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D0744",
@@ -3769,7 +3769,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 48,
+     "ms": 15,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -3788,7 +3788,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 37,
+     "ms": 12,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3813,7 +3813,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 44,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -3822,9 +3822,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_04d13ad8668ce3342bd4e100",
+      "id": "ord_10a18f41680730c134acd4e5",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2106",
@@ -3853,7 +3853,7 @@
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 28,
+     "ms": 9,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -3880,7 +3880,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 55,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -3899,7 +3899,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 44,
+     "ms": 12,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -3924,7 +3924,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 37,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -3933,9 +3933,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_9cd8472de382377d8297eba9",
+      "id": "ord_840f0ff6d1315cf880feff80",
       "total": 231,
-      "address": "City centre, Delhi, Delhi",
+      "address": "City centre, Delhi",
       "items": [
        {
         "dish_id": "D0805",
@@ -3964,7 +3964,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 60,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "search_restaurants",
@@ -3984,7 +3984,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 44,
+     "ms": 14,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -4009,7 +4009,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 43,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -4018,9 +4018,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_5c6c171650c6458a9e0ed883",
+      "id": "ord_bc9e3757ab42491f068d3825",
       "total": 184,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D0827",
@@ -4049,7 +4049,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 63,
+     "ms": 19,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -4075,7 +4075,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 41,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -4084,9 +4084,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_23e6cdbccc24cca66788b002",
+      "id": "ord_4e5f5972e9569cda2e32fb7a",
       "total": 143,
-      "address": "City centre, Pune, Pune",
+      "address": "City centre, Pune",
       "items": [
        {
         "dish_id": "D1924",
@@ -4115,7 +4115,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 62,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -4141,7 +4141,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 50,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -4150,9 +4150,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_c45e3b73aa30420e8418e4f1",
+      "id": "ord_dde961fc063d9d019456715b",
       "total": 456,
-      "address": "City centre, Chennai, Chennai",
+      "address": "City centre, Chennai",
       "items": [
        {
         "dish_id": "D2697",
@@ -4181,7 +4181,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 70,
+     "ms": 18,
      "tools": [
       "search_restaurants",
       "add_to_cart",
@@ -4207,7 +4207,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 38,
+     "ms": 11,
      "tools": [
       "place_order"
      ],
@@ -4216,9 +4216,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_3c17c17fd40dad969084c46e",
+      "id": "ord_483aa5e3d44c79565e967a7e",
       "total": 341,
-      "address": "City centre, Bengaluru, Bengaluru",
+      "address": "City centre, Bengaluru",
       "items": [
        {
         "dish_id": "D2106",
@@ -4247,7 +4247,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 47,
+     "ms": 14,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -4266,7 +4266,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 41,
+     "ms": 11,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -4291,7 +4291,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 37,
+     "ms": 12,
      "tools": [
       "place_order"
      ],
@@ -4300,9 +4300,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_8a6008facd08d47406a6b920",
+      "id": "ord_87cb92a4c94ae764f1e6cb94",
       "total": 204,
-      "address": "City centre, Mumbai, Mumbai",
+      "address": "City centre, Mumbai",
       "items": [
        {
         "dish_id": "D1229",
@@ -4331,7 +4331,7 @@
      "outcome": "asked",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 26,
+     "ms": 8,
      "tools": [],
      "options": 0,
      "previewTotal": null,
@@ -4358,7 +4358,7 @@
      "outcome": "offered_options",
      "brain": "planner",
      "fell_back": false,
-     "ms": 50,
+     "ms": 16,
      "tools": [
       "search_restaurants",
       "search_restaurants"
@@ -4377,7 +4377,7 @@
      "outcome": "previewed",
      "brain": "planner",
      "fell_back": false,
-     "ms": 54,
+     "ms": 16,
      "tools": [
       "add_to_cart",
       "preview_order"
@@ -4402,7 +4402,7 @@
      "outcome": "placed",
      "brain": "runtime",
      "fell_back": false,
-     "ms": 40,
+     "ms": 13,
      "tools": [
       "place_order"
      ],
@@ -4411,9 +4411,9 @@
      "needsSecond": false,
      "cart": [],
      "order": {
-      "id": "ord_31e9eb7d878e8af5282b681e",
+      "id": "ord_29a2217466faa59bebc94c3c",
       "total": 409,
-      "address": "City centre, Hyderabad, Hyderabad",
+      "address": "City centre, Hyderabad",
       "items": [
        {
         "dish_id": "D0229",

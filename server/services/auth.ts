@@ -43,7 +43,7 @@ const resolveProfile = (input: ProfileInput) => {
   return {
     ...input,
     allergens: normaliseAllergens(input.allergens),
-    address_line: input.address_line?.trim() || `City centre, ${input.city}`,
+    address_line: input.address_line?.trim() || 'City centre',
     lat: input.lat ?? centre.lat,
     lng: input.lng ?? centre.lng,
   };
@@ -95,13 +95,13 @@ export function createAuth(db: Db) {
     },
 
     /** Backs POST /api/eval/token: always a brand new user, never access to an existing one. */
-    async createEvalUser(profile: ProfileInput) {
+    async createEvalUser(profile: ProfileInput, tokenKind: TokenKind = 'eval') {
       const userId = newId('usr');
       await db.tx(async (q) => {
         await q.query(`insert into users (id, kind) values ($1, 'eval')`, [userId]);
         await insertProfile(q, userId, profile);
       });
-      return { userId, ...(await issueToken(userId, 'eval', 'Evaluation token')) };
+      return { userId, ...(await issueToken(userId, tokenKind, 'Evaluation token')) };
     },
 
     async authenticate(token: string): Promise<Identity | null> {

@@ -20,6 +20,12 @@ async function member() {
 }
 
 describe('accounts', () => {
+  it('opens a guest session in one click', async () => {
+    const opened = await call('POST', '/api/auth/demo', {});
+    expect(opened.status).toBe(201);
+    const cookie = opened.headers.get('set-cookie')!.split(';')[0]!;
+    expect((await read(await call('GET', '/api/me', undefined, { cookie }))).profile).toMatchObject({ name: 'Guest', diet: 'veg', allergens: ['peanut'] });
+  });
   it('signs up, logs in and logs out', async () => {
     const m = await member();
     expect(m.setCookie).toMatch(/HttpOnly/);

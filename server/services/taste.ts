@@ -34,7 +34,7 @@ export function suggestCuisines(hour: number, weather: Weather | null): { meal: 
     breakfast: ['South Indian', 'Healthy'], lunch: ['Biryani', 'North Indian', 'Healthy'], 'evening snack': ['Street Food', 'Desserts'],
     dinner: ['North Indian', 'Biryani', 'Chinese', 'South Indian'], 'late-night bite': ['Desserts', 'Street Food'],
   };
-  return { meal, cuisines: byMeal[meal]!, reason: `Good for ${meal === 'evening snack' ? 'an' : 'a'} ${meal}` };
+  return { meal, cuisines: byMeal[meal]!, reason: `Good for ${meal === 'evening snack' ? 'an evening snack' : meal}` };
 }
 
 export function createTaste(db: Db) {

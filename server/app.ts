@@ -75,6 +75,11 @@ export function createApp(s: Services, options: { chat?: Chat | null } = {}) {
     session(c, (await s.auth.signUp(data.email, data.password, data.profile)).token);
     return c.json({ ok: true }, 201);
   });
+  // A guest gets a real account with no password, so visitors can try everything without filling in a form.
+  app.post('/api/auth/demo', rateLimit(20, clientIp), async (c) => {
+    session(c, (await s.auth.createEvalUser({ name: 'Guest', diet: 'veg', allergens: ['peanut'], budget: 600, city: 'Bengaluru' }, 'session')).token);
+    return c.json({ ok: true }, 201);
+  });
   app.post('/api/auth/login', rateLimit(20, clientIp), async (c) => {
     const data = await body(c, logInInput);
     session(c, (await s.auth.logIn(data.email, data.password)).token);

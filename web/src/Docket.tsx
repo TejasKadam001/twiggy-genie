@@ -1,4 +1,4 @@
-/** The live cart, drawn as the slip a kitchen works from. After ordering it becomes the tracking stub. */
+/** The live cart. After ordering, the tracking card appears above it. */
 import { useState } from 'react';
 import { api, rupees, type CartResult, type OrderResult } from './api.ts';
 import { Problem, VegMark } from './ui.tsx';
@@ -28,7 +28,10 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
           <header><h2>{order.restaurant.name}</h2><span className="num">#{order.order_id.slice(-5).toUpperCase()}</span></header>
           {order.status === 'CANCELLED' ? <p className="cancelled">Cancelled. You will not be charged.</p> : (
             <>
-              <p className="eta">{order.status === 'DELIVERED' ? 'Delivered' : <><b className="num">{order.minutes_remaining}</b> min to go</>}</p>
+              <div className="grain eta">
+                <p>{order.status === 'DELIVERED' ? <b>Delivered</b> : <><b className="num">{order.minutes_remaining}</b> min to go</>}</p>
+                <div className="ticks" aria-hidden="true">{Array.from({ length: 33 }, (_, i) => <i key={i} className={`${i % 8 === 0 ? 'long' : ''} ${i <= STAGES.findIndex(([s]) => s === order.status) * 8 ? 'on' : ''}`} />)}</div>
+              </div>
               <ol className="stages">
                 {STAGES.map(([status, label]) => {
                   const done = order.timeline.some((t) => t.status === status);
@@ -37,7 +40,7 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
               </ol>
             </>
           )}
-          <p className="line total"><span>{order.items.reduce((n, i) => n + i.quantity, 0)} items to {order.delivery_address}</span><span className="num">{rupees(order.total)}</span></p>
+          <p className="line total"><span>{order.items.reduce((n, i) => n + i.quantity, 0) === 1 ? '1 item' : `${order.items.reduce((n, i) => n + i.quantity, 0)} items`} to {order.delivery_address}</span><span className="num">{rupees(order.total)}</span></p>
           <div className="actions">
             {order.can_cancel && <button className="quiet danger" onClick={() => attempt(async () => onOrder(await api('POST', `/api/orders/${order.order_id}/cancel`)))}>Cancel order</button>}
             {!order.can_cancel && <button className="quiet" onClick={() => onOrder(null)}>Hide</button>}
@@ -48,7 +51,7 @@ export function Docket({ cart, order, onCart, onOrder, onCheckout, busy }: {
       {(filled || !order) && (
         <section className="slip">
           <header><h2>{filled ? cart.restaurant?.name : 'Your cart'}</h2>{filled && <span className="num">{cart.eta_minutes} min</span>}</header>
-          {!filled ? <p className="hint">Nothing here yet. Dishes Genie picks for you will appear on this slip.</p> : (
+          {!filled ? <p className="hint">Nothing here yet. Dishes Genie picks for you will appear here.</p> : (
             <>
               <ul className="lines">
                 {cart.items.map((item) => (
